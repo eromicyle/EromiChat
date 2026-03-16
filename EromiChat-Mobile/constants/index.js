@@ -1,7 +1,9 @@
 // ─── API ──────────────────────────────────────────────────────────────────
-export const API_URL = 'http://10.0.2.2:5000/api'; // Android emulator → localhost
+// export const API_URL = 'http://10.0.2.2:5000/api'; // Android emulator → localhost
+export const API_URL = 'http://192.168.100.8:5000/api'; // Android emulator → localhost
 // For physical device replace with your machine's local IP e.g. http://192.168.1.x:5000/api
 export const SOCKET_URL = 'http://10.0.2.2:5000';
+// export const SOCKET_URL = 'http://192.168.100.8:5000';
 
 // ─── Colors ───────────────────────────────────────────────────────────────
 export const COLORS = {
