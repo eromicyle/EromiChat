@@ -11,10 +11,17 @@
       "resizeMode": "contain",
       "backgroundColor": "#4F46E5"
     },
+
+    "scheme": "eromichat",
+
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.eromichat.app"
+      "bundleIdentifier": "com.eromichat.app",
+      "associatedDomains": [
+        "applinks:eromichat.app"
+      ]
     },
+
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -28,8 +35,37 @@
         "RECORD_AUDIO",
         "RECEIVE_BOOT_COMPLETED",
         "VIBRATE"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "eromichat.app",
+              "pathPrefix": "/reset-password"
+            },
+            {
+              "scheme": "https",
+              "host": "eromichat.app",
+              "pathPrefix": "/verify-email"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        },
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "eromichat"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
       ]
     },
+
     "plugins": [
       "expo-secure-store",
       "expo-font",
