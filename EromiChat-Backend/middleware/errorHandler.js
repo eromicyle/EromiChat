@@ -1,11 +1,49 @@
 const { AppError } = require('../utils/AppError');
+const logger = require('../utils/logger');
 
 const globalErrorHandler = (err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
 
-  // Log unexpected errors in development
-  if (process.env.NODE_ENV === 'development') {
-    console.error('ERROR:', err);
+  // Log all errors with structured logging
+  if (err.statusCode >= 500) {
+    // Server errors - log as error level
+    logger.error('Server error', {
+      error: err.message,
+      stack: err.stack,
+      statusCode: err.statusCode,
+      url: req.originalUrl,
+      method: req.method,
+      ip: req.ip,
+      userId: req.user?.id,
+    });
+
+    // Send to Sentry for production monitoring (only server errors)
+    if (process.env.NODE_ENV === 'production' && process.env.SENTRY_DSN) {
+      const Sentry = require('@sentry/node');
+      Sentry.withScope((scope) => {
+        scope.setUser({
+          id: req.user?.id,
+          username: req.user?.username,
+        });
+        scope.setContext('request', {
+          method: req.method,
+          url: req.originalUrl,
+          headers: req.headers,
+        });
+        scope.setLevel('error');
+        Sentry.captureException(err);
+      });
+    }
+  } else {
+    // Client errors - log as warning level
+    logger.warn('Client error', {
+      error: err.message,
+      statusCode: err.statusCode,
+      url: req.originalUrl,
+      method: req.method,
+      ip: req.ip,
+      userId: req.user?.id,
+    });
   }
 
   // Operational (known) errors — send clean message
@@ -48,7 +86,6 @@ const globalErrorHandler = (err, req, res, next) => {
   }
 
   // Unknown error — don't leak details in production
-  console.error('UNHANDLED ERROR:', err);
   res.status(500).json({
     success: false,
     message: process.env.NODE_ENV === 'development' ? err.message : 'Internal server error.',

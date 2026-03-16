@@ -60,6 +60,33 @@ const createChannel = async (req, res, next) => {
   }
 };
 
+// ─── Admin: Update Channel ────────────────────────────────────────────────
+const updateChannel = async (req, res, next) => {
+  try {
+    const { channelId } = req.params;
+    const { name, description, type } = req.body;
+
+    const result = await query(
+      `UPDATE channels
+       SET name        = COALESCE($1, name),
+           description = COALESCE($2, description),
+           type        = COALESCE($3, type)
+       WHERE id = $4
+       RETURNING id, name, description, type, created_at`,
+      [name ? name.toLowerCase().replace(/\s+/g, '-') : null, description || null, type || null, channelId]
+    );
+
+    if (result.rows.length === 0) {
+      return next(new AppError('Channel not found.', 404));
+    }
+
+    await deleteCache('channels:all');
+    res.status(200).json({ success: true, data: result.rows[0] });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // ─── Admin: Delete Channel ────────────────────────────────────────────────
 const deleteChannel = async (req, res, next) => {
   try {
@@ -81,4 +108,4 @@ const deleteChannel = async (req, res, next) => {
   }
 };
 
-module.exports = { getAllChannels, getChannel, createChannel, deleteChannel };
+module.exports = { getAllChannels, getChannel, createChannel, updateChannel, deleteChannel };

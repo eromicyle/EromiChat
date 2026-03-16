@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { protect, adminOnly } = require('../middleware/auth_middleware');
-const { createReport, getReports, resolveReport, banUser } = require('../controllers/report_controller');
+const { createReport, getReports, resolveReport, banUser, unbanUser } = require('../controllers/report_controller');
 const { body, validationResult } = require('express-validator');
 
 const validate = (req, res, next) => {
@@ -31,5 +31,8 @@ router.patch('/:reportId', protect, adminOnly, resolveReport);
 
 // POST /api/reports/ban/:userId
 router.post('/ban/:userId', protect, adminOnly, banUser);
+
+// POST /api/reports/unban/:userId
+router.post('/unban/:userId', protect, adminOnly, unbanUser);
 
 module.exports = router;

@@ -209,7 +209,18 @@ const refreshToken = async (req, res, next) => {
 // ─── Logout ────────────────────────────────────────────────────────────────
 const logout = async (req, res, next) => {
   try {
+    // Blacklist the current access token (from Authorization header)
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.split(' ')[1];
+      const { blacklistToken } = require('../utils/jwt_blacklist');
+      // Blacklist for 15 minutes (typical access token lifetime)
+      await blacklistToken(token, 900);
+    }
+
+    // Clear refresh token from database
     await query('UPDATE users SET refresh_token = NULL, updated_at = NOW() WHERE id = $1', [req.user.id]);
+
     res.status(200).json({ success: true, message: 'Logged out successfully.' });
   } catch (error) {
     next(error);

@@ -1,5 +1,6 @@
 const multer = require('multer');
-const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3');
+const { S3Client, PutObjectCommand, GetObjectCommand } = require('@aws-sdk/client-s3');
+const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 const path = require('path');
 const crypto = require('crypto');
 const AppError = require('../utils/AppError');
@@ -36,7 +37,7 @@ const upload = multer({
 
 /**
  * Upload a file buffer to S3.
- * Returns the public URL.
+ * Returns the S3 key (path).
  */
 const uploadToS3 = async (file, folder = 'uploads') => {
   const ext = path.extname(file.originalname);
@@ -48,11 +49,28 @@ const uploadToS3 = async (file, folder = 'uploads') => {
       Key: key,
       Body: file.buffer,
       ContentType: file.mimetype,
-      ACL: 'public-read',
+      // ACL removed - files are now private by default
     })
   );
 
-  return `https://${BUCKET}.s3.amazonaws.com/${key}`;
+  // Return S3 key instead of public URL
+  return key;
 };
 
-module.exports = { upload, uploadToS3 };
+/**
+ * Generate a signed URL for private S3 objects.
+ * @param {string} key - S3 object key
+ * @param {number} expiresIn - URL expiry in seconds (default: 1 hour)
+ * @returns {Promise<string>} Signed URL
+ */
+const getSignedS3Url = async (key, expiresIn = 3600) => {
+  const command = new GetObjectCommand({
+    Bucket: BUCKET,
+    Key: key,
+  });
+
+  const signedUrl = await getSignedUrl(s3, command, { expiresIn });
+  return signedUrl;
+};
+
+module.exports = { upload, uploadToS3, getSignedS3Url };

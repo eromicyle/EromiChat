@@ -13,12 +13,15 @@
  * SECURITY NOTE: 60s TTL means a newly-banned user could still make requests
  * for up to 60 seconds. This is an acceptable trade-off for performance.
  * For instant bans, call invalidateUserCache(userId) from the ban endpoint.
+ *
+ * UPDATE: JWT blacklist added to prevent use of logged-out tokens.
  */
 
 const { verifyAccessToken }        = require('../utils/jwt');
 const { query }                    = require('../database/db');
 const { AppError }                 = require('../utils/AppError');
 const { getCache, setCache, deleteCache } = require('../config/redis');
+const { isTokenBlacklisted }       = require('../utils/jwt_blacklist'); // ✅ NEW
 
 const USER_CACHE_TTL = 60; // seconds
 
@@ -39,6 +42,12 @@ const protect = async (req, res, next) => {
 
     const token   = authHeader.split(' ')[1];
     const decoded = verifyAccessToken(token);
+
+    // ✅ NEW: Check if token is blacklisted (logged out)
+    const isBlacklisted = await isTokenBlacklisted(token);
+    if (isBlacklisted) {
+      return next(new AppError('Token has been revoked. Please log in again.', 401));
+    }
 
     // 1. Check Redis cache first
     const cacheKey = userCacheKey(decoded.id);

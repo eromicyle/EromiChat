@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { protect, adminOnly } = require('../middleware/auth_middleware');
-const { getAllChannels, getChannel, createChannel, deleteChannel } = require('../controllers/channel_controller');
+const { getAllChannels, getChannel, createChannel, updateChannel, deleteChannel } = require('../controllers/channel_controller');
 const { body, validationResult } = require('express-validator');
 
 const validate = (req, res, next) => {
@@ -25,6 +25,9 @@ router.get('/:channelId', protect, getChannel);
 
 // POST /api/channels  (admin only)
 router.post('/', protect, adminOnly, channelValidator, createChannel);
+
+// PUT /api/channels/:channelId  (admin only)
+router.put('/:channelId', protect, adminOnly, updateChannel);
 
 // DELETE /api/channels/:channelId  (admin only)
 router.delete('/:channelId', protect, adminOnly, deleteChannel);

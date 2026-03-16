@@ -37,13 +37,15 @@ const reportRoutes       = require('./routes/report_routes');
 const channelRoutes      = require('./routes/channel_routes');
 const pollRoutes         = require('./routes/poll_routes');
 const notificationRoutes = require('./routes/notification_routes');
+const adminRoutes        = require('./routes/admin_routes');
+const path               = require('path');
 
 const app = express();
 
 // ── Security Middleware ────────────────────────────────────────────────────
 app.use(helmet());
 app.use(cors({
-  origin:      process.env.CLIENT_URL || '*',
+  origin:      process.env.CLIENT_URL, // No wildcard fallback - fail hard if not configured
   credentials: true,
 }));
 
@@ -84,6 +86,10 @@ app.use('/api/reports',       reportRoutes);
 app.use('/api/channels',      channelRoutes);
 app.use('/api/polls',         pollRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/admin',         adminRoutes);
+
+// ── Admin Dashboard (static HTML) ───────────────────────────────────────────
+app.use('/admin', express.static(path.join(__dirname, '../EromiChat-Admin')));
 
 // ── 404 Handler ────────────────────────────────────────────────────────────
 app.use((req, res) => {
