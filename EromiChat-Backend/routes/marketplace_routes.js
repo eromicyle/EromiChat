@@ -8,9 +8,9 @@ const {
   markAsSold,
   deleteItem,
   getMyListings,
-} = require('../controllers/marketplace.controller');
-const { createItemValidator, updateItemValidator } = require('../middleware/validators/marketplace.validator');
-const { protect } = require('../middleware/auth.middleware');
+} = require('../controllers/marketplace_controller');
+const { createItemValidator, updateItemValidator } = require('../middleware/validators/marketplace_validator');
+const { protect } = require('../middleware/auth_middleware');
 
 // GET  /api/marketplace               — browse all active listings
 router.get('/', protect, getAllItems);

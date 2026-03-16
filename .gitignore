@@ -187,3 +187,6 @@ jest_output/
 
 # Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Block node_modules anywhere in the project
+node_modules/

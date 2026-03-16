@@ -17,8 +17,8 @@ const {
   notifyNewComment,
   notifyPostVote,
   processMentions,           // ✅ NEW
-} = require('../services/notification.service');
-const { SOCKET_EVENTS }      = require('../../shared/socketEvents');
+} = require('../services/notification_service');
+const { SOCKET_EVENTS }      = require('../shared/socketEvents');
 
 // ─── Get Posts in a Channel ────────────────────────────────────────────────
 const getChannelPosts = async (req, res, next) => {

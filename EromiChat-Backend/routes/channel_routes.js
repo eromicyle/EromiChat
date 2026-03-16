@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { protect, adminOnly } = require('../middleware/auth.middleware');
-const { getAllChannels, getChannel, createChannel, deleteChannel } = require('../controllers/channel.controller');
+const { protect, adminOnly } = require('../middleware/auth_middleware');
+const { getAllChannels, getChannel, createChannel, deleteChannel } = require('../controllers/channel_controller');
 const { body, validationResult } = require('express-validator');
 
 const validate = (req, res, next) => {

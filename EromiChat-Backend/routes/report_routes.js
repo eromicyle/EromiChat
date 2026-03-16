@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { protect, adminOnly } = require('../middleware/auth.middleware');
-const { createReport, getReports, resolveReport, banUser } = require('../controllers/report.controller');
+const { protect, adminOnly } = require('../middleware/auth_middleware');
+const { createReport, getReports, resolveReport, banUser } = require('../controllers/report_controller');
 const { body, validationResult } = require('express-validator');
 
 const validate = (req, res, next) => {

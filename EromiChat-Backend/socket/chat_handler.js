@@ -6,9 +6,9 @@
  * All other fixes from Batch 001 (SOCKET_EVENTS constants, typing fix) preserved.
  */
 
-const MessageModel                   = require('../../models/message.model');
-const UserModel                      = require('../../models/user.model');
-const { SOCKET_EVENTS }              = require('../../shared/socketEvents');
+const MessageModel                   = require('../models/message_model');
+const UserModel                      = require('../models/user_model');
+const { SOCKET_EVENTS }              = require('../shared/socketEvents');
 const { withRateLimit }              = require('./socket_rate_limiter');
 
 const registerChatHandlers = (io, socket) => {

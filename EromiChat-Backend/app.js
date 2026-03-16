@@ -16,16 +16,27 @@ const { globalRateLimiter }  = require('./middleware/rateLimiter');
 const { sanitizeBody }       = require('./middleware/content_sanitizer'); // ✅ NEW
 
 // Route imports
-const authRoutes         = require('./routes/auth.routes');
-const userRoutes         = require('./routes/user.routes');
-const postRoutes         = require('./routes/post.routes');
-const messageRoutes      = require('./routes/message.routes');
-const marketplaceRoutes  = require('./routes/marketplace.routes');
-const eventRoutes        = require('./routes/event.routes');
-const reportRoutes       = require('./routes/report.routes');
-const channelRoutes      = require('./routes/channel.routes');
-const pollRoutes         = require('./routes/poll.routes');
-const notificationRoutes = require('./routes/notification.routes');
+// const authRoutes         = require('./routes/auth_routes');
+// const userRoutes         = require('./routes/user_routes');
+// const postRoutes         = require('./routes/post_routes');
+// const messageRoutes      = require('./routes/message_routes');
+// const marketplaceRoutes  = require('./routes/marketplace_routes');
+// const eventRoutes        = require('./routes/event_routes');
+// const reportRoutes       = require('./routes/report_routes');
+// const channelRoutes      = require('./routes/channel_routes');
+// const pollRoutes         = require('./routes/poll_routes');
+// const notificationRoutes = require('./routes/notification_routes');
+
+const authRoutes         = require('./routes/auth_routes');
+const userRoutes         = require('./routes/user_routes');
+const postRoutes         = require('./routes/post_routes');
+const messageRoutes      = require('./routes/message_routes');
+const marketplaceRoutes  = require('./routes/marketplace_routes');
+const eventRoutes        = require('./routes/event_routes');
+const reportRoutes       = require('./routes/report_routes');
+const channelRoutes      = require('./routes/channel_routes');
+const pollRoutes         = require('./routes/poll_routes');
+const notificationRoutes = require('./routes/notification_routes');
 
 const app = express();
 

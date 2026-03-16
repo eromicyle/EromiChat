@@ -17,7 +17,7 @@ const {
   logout,
   forgotPassword,  // NEW
   resetPassword,   // NEW
-} = require('../controllers/auth.controller');
+} = require('../controllers/auth_controller');
 
 const {
   registerValidator,
@@ -25,10 +25,10 @@ const {
   refreshTokenValidator,
   forgotPasswordValidator, // NEW
   resetPasswordValidator,  // NEW
-} = require('../middleware/validators/auth.validator');
+} = require('../middleware/validators/auth_validator');
 
 const { authRateLimiter }         = require('../middleware/rateLimiter');
-const { protect }                 = require('../middleware/auth.middleware');
+const { protect }                 = require('../middleware/auth_middleware');
 
 // ── Existing ────────────────────────────────────────────────────────────────
 router.post('/register',        authRateLimiter, registerValidator,         register);

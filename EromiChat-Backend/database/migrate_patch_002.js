@@ -12,7 +12,7 @@
  *   node backend/database/migrate_patch_002.js
  */
 
-require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
+require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { query, connectDB } = require('./db');
 
 const patch = async () => {

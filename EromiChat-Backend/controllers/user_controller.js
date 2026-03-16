@@ -16,7 +16,7 @@
 const { query }               = require('../database/db');
 const { AppError }            = require('../utils/AppError');
 const { deleteCache, setCache, getCache } = require('../config/redis');
-const { invalidateUserCache } = require('../middleware/auth.middleware');
+const { invalidateUserCache } = require('../middleware/auth_middleware');
 
 // ─── Get My Profile ───────────────────────────────────────────────────────
 const getMyProfile = async (req, res, next) => {

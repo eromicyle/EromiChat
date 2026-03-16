@@ -18,7 +18,7 @@
 const cron                    = require('node-cron');
 const { query }               = require('../database/db');
 const { getRedis }            = require('../config/redis');
-const { notifyEventReminder } = require('../services/notification.service');
+const { notifyEventReminder } = require('../services/notification_service');
 
 /**
  * Check for events starting in the next 60 minutes and notify attendees.

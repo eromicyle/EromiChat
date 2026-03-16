@@ -1,7 +1,7 @@
 const { query, getClient } = require('../database/db');
 const { AppError } = require('../utils/AppError');
 const { deleteCache, getCache, setCache } = require('../config/redis');
-const { notifyPollVote } = require('../services/notification.service');
+const { notifyPollVote } = require('../services/notification_service');
 
 // ─── Create Poll (attached to a channel post) ─────────────────────────────
 // POST /api/polls

@@ -5,7 +5,7 @@
  * Now calls handleNotificationAck() which UPDATE notifications SET is_read = TRUE.
  */
 
-const { handleNotificationAck } = require('../services/notification.service');
+const { handleNotificationAck } = require('../services/notification_service');
 
 let _io = null;
 

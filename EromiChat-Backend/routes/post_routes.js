@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth.middleware');
+const { protect } = require('../middleware/auth_middleware');
 const {
   getChannelPosts,
   createPost,
@@ -8,8 +8,8 @@ const {
   votePost,
   addComment,
   getPostComments,
-} = require('../controllers/post.controller');
-const { createPostValidator, createCommentValidator, voteValidator } = require('../middleware/validators/post.validator');
+} = require('../controllers/post_controller');
+const { createPostValidator, createCommentValidator, voteValidator } = require('../middleware/validators/post_validator');
 
 // GET /api/posts/channel/:channelId
 router.get('/channel/:channelId', protect, getChannelPosts);

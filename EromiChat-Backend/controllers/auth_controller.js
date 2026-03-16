@@ -23,14 +23,25 @@ const { AppError } = require('../utils/AppError');
 
 const ALLOWED_DOMAIN = process.env.ALLOWED_EMAIL_DOMAIN || 'comsats.edu.pk';
 
+
+
+
+
 // ─── Register ──────────────────────────────────────────────────────────────
 const register = async (req, res, next) => {
   try {
     const { email, username, password } = req.body;
 
+    // Enforce COMSATS domain
     const domain = email.split('@')[1];
     if (domain !== ALLOWED_DOMAIN) {
       return next(new AppError(`Only @${ALLOWED_DOMAIN} emails are allowed.`, 400));
+    }
+
+    // Block reserved admin emails
+    const RESERVED_EMAILS = ['admin@comsats.edu.pk'];
+    if (RESERVED_EMAILS.includes(email.toLowerCase())) {
+      return next(new AppError('This email address is reserved.', 403));
     }
 
     const existing = await query(

@@ -1,14 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth.middleware');
+const { protect } = require('../middleware/auth_middleware');
 const {
   getMyProfile,
   getPublicProfile,
   updateMyProfile,
   blockUser,
   unblockUser,
-} = require('../controllers/user.controller');
-const { updateProfileValidator } = require('../middleware/validators/user.validator');
+} = require('../controllers/user_controller');
+const { updateProfileValidator } = require('../middleware/validators/user_validator');
 
 // GET /api/user/profile  — my own profile
 router.get('/profile', protect, getMyProfile);

@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth.middleware');
-const { sendMessage, getConversation, getInbox } = require('../controllers/message.controller');
-const { sendMessageValidator } = require('../middleware/validators/message.validator');
+const { protect } = require('../middleware/auth_middleware');
+const { sendMessage, getConversation, getInbox } = require('../controllers/message_controller');
+const { sendMessageValidator } = require('../middleware/validators/message_validator');
 
 // GET /api/messages/inbox
 router.get('/inbox', protect, getInbox);

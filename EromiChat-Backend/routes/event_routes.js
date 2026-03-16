@@ -10,9 +10,9 @@ const {
   cancelRsvp,
   getEventRsvps,
   getMyEvents,
-} = require('../controllers/event.controller');
-const { createEventValidator, updateEventValidator } = require('../middleware/validators/event.validator');
-const { protect } = require('../middleware/auth.middleware');
+} = require('../controllers/event_controller');
+const { createEventValidator, updateEventValidator } = require('../middleware/validators/event_validator');
+const { protect } = require('../middleware/auth_middleware');
 
 // GET  /api/events                — all events (upcoming by default)
 router.get('/', protect, getAllEvents);

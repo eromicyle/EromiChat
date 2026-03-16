@@ -1,14 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth.middleware');
+const { protect } = require('../middleware/auth_middleware');
 const {
   createPoll,
   getPoll,
   votePoll,
   getChannelPolls,
   deletePoll,
-} = require('../controllers/poll.controller');
-const { createPollValidator, votePollValidator } = require('../middleware/validators/poll.validator');
+} = require('../controllers/poll_controller');
+const { createPollValidator, votePollValidator } = require('../middleware/validators/poll_validator');
 
 // POST   /api/polls                        — create a poll
 router.post('/', protect, createPollValidator, createPoll);

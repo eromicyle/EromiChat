@@ -9,7 +9,7 @@
 
 const { query }                    = require('../database/db');
 const { AppError }                 = require('../utils/AppError');
-const { invalidateUserCache }      = require('../middleware/auth.middleware');
+const { invalidateUserCache }      = require('../middleware/auth_middleware');
 
 // ─── Create Report ────────────────────────────────────────────────────────
 const createReport = async (req, res, next) => {

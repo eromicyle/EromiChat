@@ -17,8 +17,8 @@
 const { query }             = require('../database/db');
 const { AppError }          = require('../utils/AppError');
 const { getIO }             = require('../socket/index');
-const { notifyNewMessage }  = require('../services/notification.service');
-const { SOCKET_EVENTS }     = require('../../shared/socketEvents');
+const { notifyNewMessage }  = require('../services/notification_service');
+const { SOCKET_EVENTS }     = require('../shared/socketEvents');
 
 // ── Block check helper ──────────────────────────────────────────────────────
 const checkBlocked = async (userId, targetId) => {
